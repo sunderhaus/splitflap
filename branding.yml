@@ -1,0 +1,30 @@
+# Branding configuration for Splitflap.
+#
+# This file is the single source of truth for the app's brand identity.
+# To rebrand a fork: edit the values below, then run `task brand`. That
+# regenerates project.yml, Shared/Branding.swift, the *.entitlements files,
+# and the launchd plist template from branding.yml.template files in this
+# repo. After regenerating, run `task generate:project` (or just `task build`)
+# to rebuild the Xcode project.
+#
+# Conventions:
+#   - bundleIdPrefix is the reverse-DNS prefix for every target's
+#     PRODUCT_BUNDLE_IDENTIFIER. Targets append their role: ".widget",
+#     ".poller", or nothing for the main app.
+#   - appGroupIdentifier is the App Group that the app, widget, and poller
+#     all share for IPC. Conventionally `group.<bundleIdPrefix>`.
+#   - logSubsystemPrefix is the os.Logger subsystem prefix used for unified
+#     logging. Conventionally matches bundleIdPrefix.
+#   - coBrandPrimary: optional. If set, the footer fades from {appName} to
+#     "{coBrandPrimary} {coBrandSeparator} {coBrandSecondary}" during loads
+#     (PR4's loading-indicator UI). Leave empty to disable the co-brand and
+#     simply pulse {appName} during loads.
+
+appName: Splitflap
+bundleIdPrefix: com.sunderhaus.splitflap
+appGroupIdentifier: group.com.sunderhaus.splitflap
+logSubsystemPrefix: com.sunderhaus.splitflap
+
+coBrandPrimary: ""
+coBrandSeparator: "×"
+coBrandSecondary: "Vestaboard"

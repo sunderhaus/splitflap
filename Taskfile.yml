@@ -1,0 +1,227 @@
+version: "3"
+
+dotenv:
+  - .env
+  - signing.env
+
+vars:
+  # Brand values are pulled from branding.yml at task-run time so the
+  # Taskfile stays in sync with the configured branding without
+  # regeneration.
+  APP_NAME:
+    sh: awk -F'[: ]+' '/^appName:/ {print $2; exit}' branding.yml | tr -d '"'
+  BUNDLE_ID_PREFIX:
+    sh: awk -F'[: ]+' '/^bundleIdPrefix:/ {print $2; exit}' branding.yml | tr -d '"'
+  APP_GROUP_IDENTIFIER:
+    sh: awk -F'[: ]+' '/^appGroupIdentifier:/ {print $2; exit}' branding.yml | tr -d '"'
+
+  PROJECT_FILE: '{{.APP_NAME}}.xcodeproj'
+  DERIVED_DATA: build/DerivedData
+  APP_GROUP_CONTAINER:
+    sh: echo "$HOME/Library/Group Containers/$(awk -F'[: ]+' '/^appGroupIdentifier:/ {print $2; exit}' branding.yml | tr -d '"')"
+  LAUNCHAGENT_NAME:
+    sh: echo "$(awk -F'[: ]+' '/^bundleIdPrefix:/ {print $2; exit}' branding.yml | tr -d '"').poller.plist"
+  LAUNCHAGENT_SYSTEM:
+    sh: echo "/Library/LaunchAgents/$(awk -F'[: ]+' '/^bundleIdPrefix:/ {print $2; exit}' branding.yml | tr -d '"').poller.plist"
+  LAUNCHAGENT_USER:
+    sh: echo "$HOME/Library/LaunchAgents/$(awk -F'[: ]+' '/^bundleIdPrefix:/ {print $2; exit}' branding.yml | tr -d '"').poller.plist"
+
+  # Empty when DEVELOPMENT_TEAM is unset, so xcodebuild falls back to
+  # whatever team automatic signing has selected.
+  TEAM_ARG:
+    sh: |
+      if [ -n "${DEVELOPMENT_TEAM:-}" ]; then
+        echo "DEVELOPMENT_TEAM=${DEVELOPMENT_TEAM}"
+      fi
+
+tasks:
+
+  # ------------------------------------------------------------
+  # brand — regenerate Branding.swift from branding.yml and refresh
+  # the Xcode project so PRODUCT_BUNDLE_IDENTIFIER / entitlements
+  # reflect the current brand identity.
+  # ------------------------------------------------------------
+  brand:
+    desc: Apply branding.yml across the project (regenerate Branding.swift + xcodeproj)
+    cmds:
+      - bash scripts/apply-branding.sh
+      - xcodegen generate
+
+  # ------------------------------------------------------------
+  # generate:project — regenerate the .xcodeproj from project.yml
+  # ------------------------------------------------------------
+  generate:project:
+    desc: Regenerate the Xcode project from project.yml via xcodegen
+    cmds:
+      - xcodegen generate
+
+  # ------------------------------------------------------------
+  # build:app — compile the app (Debug, no pkg)
+  # ------------------------------------------------------------
+  build:app:
+    desc: Build the app and VestaboardPoller (Debug)
+    deps: [generate:project]
+    cmds:
+      - xcodebuild build
+          -project {{.PROJECT_FILE}}
+          -scheme {{.APP_NAME}}
+          -configuration Debug
+          -derivedDataPath {{.DERIVED_DATA}}
+          CODE_SIGN_IDENTITY="${SIGNING_IDENTITY:-Apple Development}"
+          CODE_SIGN_STYLE=Automatic
+          {{.TEAM_ARG}}
+      - xcodebuild build
+          -project {{.PROJECT_FILE}}
+          -scheme VestaboardPoller
+          -configuration Debug
+          -derivedDataPath {{.DERIVED_DATA}}
+          CODE_SIGN_IDENTITY="${SIGNING_IDENTITY:-Apple Development}"
+          CODE_SIGN_STYLE=Automatic
+          {{.TEAM_ARG}}
+
+  # ------------------------------------------------------------
+  # build:pkg — produce a signed distribution .pkg for managed deployment
+  # ------------------------------------------------------------
+  build:pkg:
+    desc: Build and sign the distribution .pkg for managed deployment
+    cmds:
+      - ./scripts/build-pkg.sh
+
+  # ------------------------------------------------------------
+  # generate:csr — generate a Certificate Signing Request via macOS keychain
+  #
+  # Generates an RSA-2048 private key, stores it in the login
+  # keychain, and writes a CSR to CSR_OUTPUT_DIR ready for
+  # submission to the Apple Developer portal.
+  # ------------------------------------------------------------
+  generate:csr:
+    desc: Generate a Certificate Signing Request and import the private key into the login keychain
+    vars:
+      KEY_FILE:
+        sh: echo "${CSR_OUTPUT_DIR:-$HOME/Desktop}/{{.APP_NAME}}PrivateKey.pem"
+      CSR_FILE:
+        sh: echo "${CSR_OUTPUT_DIR:-$HOME/Desktop}/{{.APP_NAME}}CertRequest.csr"
+    cmds:
+      - echo "Generating RSA private key..."
+      - openssl genrsa -out "{{.KEY_FILE}}" 2048
+      - echo "Generating Certificate Signing Request..."
+      - openssl req -new
+          -key "{{.KEY_FILE}}"
+          -out "{{.CSR_FILE}}"
+          -subj "/emailAddress=${CSR_EMAIL}/CN=${CSR_COMMON_NAME}/C=US"
+      - echo "Importing private key into login keychain..."
+      - security import "{{.KEY_FILE}}"
+          -k ~/Library/Keychains/login.keychain-db
+          -T /usr/bin/codesign
+          -T /usr/bin/security
+      - echo ""
+      - echo "CSR written to {{.CSR_FILE}}"
+      - echo "Upload this file at https://developer.apple.com/account/resources/certificates/add"
+
+  # ------------------------------------------------------------
+  # load:token — write the Vestaboard API token into the App
+  # Group shared container for the current user
+  # ------------------------------------------------------------
+  load:token:
+    desc: Write VESTABOARD_API_TOKEN into the App Group shared container
+    cmds:
+      - |
+        if [ -z "$VESTABOARD_API_TOKEN" ]; then
+          echo "Error: VESTABOARD_API_TOKEN is not set in .env"
+          exit 1
+        fi
+        TOKEN_DIR="{{.APP_GROUP_CONTAINER}}"
+        TOKEN_FILE="$TOKEN_DIR/api_token"
+        mkdir -p "$TOKEN_DIR"
+        TMPFILE=$(mktemp "$TOKEN_DIR/.api_token.XXXXXX")
+        printf '%s' "$VESTABOARD_API_TOKEN" > "$TMPFILE"
+        mv "$TMPFILE" "$TOKEN_FILE"
+        chmod 600 "$TOKEN_FILE"
+        echo "Token written to $TOKEN_FILE"
+
+  # ------------------------------------------------------------
+  # remove:token — delete the API token from the App Group container
+  # ------------------------------------------------------------
+  remove:token:
+    desc: Remove the Vestaboard API token from the App Group shared container
+    cmds:
+      - |
+        TOKEN_FILE="{{.APP_GROUP_CONTAINER}}/api_token"
+        if [ -f "$TOKEN_FILE" ]; then
+          rm -f "$TOKEN_FILE"
+          echo "Token removed from $TOKEN_FILE"
+        else
+          echo "No token found at $TOKEN_FILE"
+        fi
+
+  # ------------------------------------------------------------
+  # list:agents — show all poller-related LaunchAgent entries
+  # ------------------------------------------------------------
+  list:agents:
+    desc: List installed and loaded poller LaunchAgent entries (system and user)
+    cmds:
+      - |
+        echo "=== Installed plists ==="
+        for PLIST in "{{.LAUNCHAGENT_SYSTEM}}" "{{.LAUNCHAGENT_USER}}"; do
+          if [ -f "$PLIST" ]; then
+            ls -la "$PLIST"
+          fi
+        done
+        echo ""
+        echo "=== Loaded services ==="
+        printf "%-10s\t%-6s\t%s\n" "PID" "EXIT" "LABEL"
+        launchctl list 2>/dev/null | grep -i "{{.BUNDLE_ID_PREFIX}}.poller" | awk '{printf "%-10s\t%-6s\t%s\n", $1, $2, $3}' || echo "(none)"
+
+  # ------------------------------------------------------------
+  # clean:agents — unload and remove all poller LaunchAgent entries
+  # ------------------------------------------------------------
+  clean:agents:
+    desc: Unload and remove poller LaunchAgent plists (system and user)
+    cmds:
+      - |
+        PLIST="{{.LAUNCHAGENT_SYSTEM}}"
+        if [ -f "$PLIST" ]; then
+          echo "Unloading system LaunchAgent..."
+          sudo launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
+          sudo rm -f "$PLIST"
+          echo "Removed $PLIST"
+        else
+          echo "No system LaunchAgent found at $PLIST"
+        fi
+      - |
+        PLIST="{{.LAUNCHAGENT_USER}}"
+        if [ -f "$PLIST" ]; then
+          echo "Unloading user LaunchAgent..."
+          launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
+          rm -f "$PLIST"
+          echo "Removed $PLIST"
+        else
+          echo "No user LaunchAgent found at $PLIST"
+        fi
+      - echo "LaunchAgent cleanup complete"
+
+  # ------------------------------------------------------------
+  # clean:pkg — remove installed app, launchagent, and pkg receipts
+  # ------------------------------------------------------------
+  clean:pkg:
+    desc: Remove the installed app, LaunchAgent, and pkg receipts
+    deps: [clean:agents]
+    cmds:
+      - |
+        APP="/Applications/{{.APP_NAME}}.app"
+        if [ -d "$APP" ]; then
+          echo "Removing $APP..."
+          sudo rm -rf "$APP"
+        else
+          echo "{{.APP_NAME}}.app not installed at $APP"
+        fi
+      - |
+        for PKG_ID in {{.BUNDLE_ID_PREFIX}} {{.BUNDLE_ID_PREFIX}}.poller.launchagent; do
+          if pkgutil --pkg-info "$PKG_ID" &>/dev/null; then
+            echo "Forgetting pkg receipt $PKG_ID..."
+            sudo pkgutil --forget "$PKG_ID"
+          else
+            echo "No receipt found for $PKG_ID"
+          fi
+        done
+      - echo "Package cleanup complete"

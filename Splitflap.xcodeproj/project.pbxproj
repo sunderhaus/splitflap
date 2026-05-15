@@ -1,0 +1,665 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0569EC283D029B31095DB1B7 /* MessageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63873C78B2F76D5FB362F0CC /* MessageHistory.swift */; };
+		06478A9E7114A55EAD3CB596 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E602C4CA82116A09E4AD9DD /* BoardView.swift */; };
+		08C869C580E9EBD735D7ED1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69504CCAC8F54411B7299397 /* Assets.xcassets */; };
+		0D098057BE037C3CE002C048 /* FlapSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A321196EBE1D6254BA7CB6 /* FlapSequence.swift */; };
+		1487B9B2F65F20DA4BCCD3C8 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CAD43247D09F5EB97BACF6 /* AppConfiguration.swift */; };
+		258BE7710462191E1CDEE2E9 /* AnimatedBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08A1BA634181A988F20A95F /* AnimatedBoardView.swift */; };
+		27CBF2F7B1E0D31D34AC22A1 /* VestaboardClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640EF62077C73DF27D9270BA /* VestaboardClient.swift */; };
+		27D4A85B31C5C7E5513290C4 /* CharacterCodeMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CE03E6E34322D0F4BE8CC0 /* CharacterCodeMap.swift */; };
+		27F1D5F9CE9965A97F9DC596 /* MessageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63873C78B2F76D5FB362F0CC /* MessageHistory.swift */; };
+		34EA5BF0BF5DD054CD973D83 /* BoardImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9BAEB9E8072AC5D88785801 /* BoardImageRenderer.swift */; };
+		36351B4B4F5351E1756F11EE /* AnimatedBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08A1BA634181A988F20A95F /* AnimatedBoardView.swift */; };
+		39BDA91B9A71298B50A3F099 /* FlapSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7494E18BEC06C0519A13BB4 /* FlapSound.swift */; };
+		3FDA89F99DFF7392E0C565AA /* Branding.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB7F26C493FDB516FA132F50 /* Branding.swift */; };
+		427E45E587AE6326E1B089C0 /* BoardAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42652122FD834D1E6E112AD7 /* BoardAnimator.swift */; };
+		4E8FD7F016825C73419C0417 /* SplitflapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C99BD03023F54C89F715C26 /* SplitflapApp.swift */; };
+		523B75EDA740DCBDC48B583F /* VestaboardClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640EF62077C73DF27D9270BA /* VestaboardClient.swift */; };
+		53140C3485C14F1C7AA4EB32 /* FooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4D8C56CD53C87424136B6E /* FooterView.swift */; };
+		57AB9192AF93214057BA905A /* BoardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DABE72323FFBE19B1E1BF6DB /* BoardModel.swift */; };
+		6782659CB390D0CA2B21A387 /* FooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4D8C56CD53C87424136B6E /* FooterView.swift */; };
+		688679A451FF2E62A6034E75 /* ShakeModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 544ADF87187B4147F96B2548 /* ShakeModifier.swift */; };
+		6B448AEFF70B30E00EC7318E /* FlapSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A321196EBE1D6254BA7CB6 /* FlapSequence.swift */; };
+		6D80F888BF386973156F24D1 /* SplitflapWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251BD5771364CF4B2BB3BE37 /* SplitflapWidget.swift */; };
+		6E82E9658C6FB56E79F2079F /* ComposePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 581812CF196EE0F555191F7B /* ComposePanel.swift */; };
+		706EBD1E84C59698A410B0A2 /* BoardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DABE72323FFBE19B1E1BF6DB /* BoardModel.swift */; };
+		72D00733C3A72B39483CB6B5 /* SoundMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29FF3734D3422782F350DF8 /* SoundMode.swift */; };
+		77D9C214545503FBC1A9729D /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E602C4CA82116A09E4AD9DD /* BoardView.swift */; };
+		83064B4580C12C80CE8641CA /* VestaboardClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640EF62077C73DF27D9270BA /* VestaboardClient.swift */; };
+		8915472146DDD93BBC2AF132 /* Branding.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB7F26C493FDB516FA132F50 /* Branding.swift */; };
+		8960537B743C492A3CB2A6CD /* BoardAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42652122FD834D1E6E112AD7 /* BoardAnimator.swift */; };
+		962B8BAC5A3FC3BD5ACF9F7A /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CAD43247D09F5EB97BACF6 /* AppConfiguration.swift */; };
+		A3519C57B81370EEB382EB33 /* CharacterCodeMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CE03E6E34322D0F4BE8CC0 /* CharacterCodeMap.swift */; };
+		AAD95B8C205828C21570766A /* SplitflapExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8E1C5EEA7EFF2702D73CDCD6 /* SplitflapExtension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		ACFB02FD6E6140A296431727 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6325666D9693F64033B54E11 /* ContentView.swift */; };
+		BBD57E29AE0BD0A65636DDDF /* BoardInteractionOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F077D879DC8034C40618F29C /* BoardInteractionOverlay.swift */; };
+		C4E9C0FE0697DFF58AF9E15E /* Branding.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB7F26C493FDB516FA132F50 /* Branding.swift */; };
+		C7AFA472C99DECB9E1F1EB34 /* BoardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DABE72323FFBE19B1E1BF6DB /* BoardModel.swift */; };
+		D1F75B7817560A70279B5282 /* CursorOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11044D27D782433414361CEA /* CursorOverlay.swift */; };
+		D308297A4188427C375D98BE /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC8FB1A38F7221D6F7A3A023 /* HeaderView.swift */; };
+		DDEA586333BEEE00E725F59B /* BoardImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9BAEB9E8072AC5D88785801 /* BoardImageRenderer.swift */; };
+		E54D218DCA1AC607184C5498 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69504CCAC8F54411B7299397 /* Assets.xcassets */; };
+		EB46A1E404B9505D57D5315E /* MessageHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63873C78B2F76D5FB362F0CC /* MessageHistory.swift */; };
+		ED77DE492443EE834783D17E /* FlapSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A321196EBE1D6254BA7CB6 /* FlapSequence.swift */; };
+		F22C27C833C9A9BACCBCD722 /* SoundMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29FF3734D3422782F350DF8 /* SoundMode.swift */; };
+		F4D63FDD28B33FED407DE57F /* Poller.swift in Sources */ = {isa = PBXBuildFile; fileRef = D165F0221F7583BBEDD5D4AF /* Poller.swift */; };
+		F9704D1361DAD7E9D77DAC28 /* FreeformOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73FB9F338A71605EF560E70F /* FreeformOverlay.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F80803C55347184D60F152D5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AB2AF180B42665A291CD29F4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0EEE9B56B45D7C4DB17119B6;
+			remoteInfo = SplitflapExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA71D78CC943E5D0A11FC324 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AAD95B8C205828C21570766A /* SplitflapExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		06AB7D76859F34D3BE33882E /* VestaboardPoller.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VestaboardPoller.entitlements; sourceTree = "<group>"; };
+		0E602C4CA82116A09E4AD9DD /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		0F87FE6CDC56D307143BA399 /* VestaboardPoller */ = {isa = PBXFileReference; includeInIndex = 0; path = VestaboardPoller; sourceTree = BUILT_PRODUCTS_DIR; };
+		11044D27D782433414361CEA /* CursorOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorOverlay.swift; sourceTree = "<group>"; };
+		1915D5AC3D24FBC17AD60C39 /* Splitflap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Splitflap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1C99BD03023F54C89F715C26 /* SplitflapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitflapApp.swift; sourceTree = "<group>"; };
+		251BD5771364CF4B2BB3BE37 /* SplitflapWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitflapWidget.swift; sourceTree = "<group>"; };
+		42652122FD834D1E6E112AD7 /* BoardAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardAnimator.swift; sourceTree = "<group>"; };
+		544ADF87187B4147F96B2548 /* ShakeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeModifier.swift; sourceTree = "<group>"; };
+		581812CF196EE0F555191F7B /* ComposePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposePanel.swift; sourceTree = "<group>"; };
+		6325666D9693F64033B54E11 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		63873C78B2F76D5FB362F0CC /* MessageHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageHistory.swift; sourceTree = "<group>"; };
+		640EF62077C73DF27D9270BA /* VestaboardClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VestaboardClient.swift; sourceTree = "<group>"; };
+		65A321196EBE1D6254BA7CB6 /* FlapSequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlapSequence.swift; sourceTree = "<group>"; };
+		69504CCAC8F54411B7299397 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		73FB9F338A71605EF560E70F /* FreeformOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeformOverlay.swift; sourceTree = "<group>"; };
+		8E1C5EEA7EFF2702D73CDCD6 /* SplitflapExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SplitflapExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3CE03E6E34322D0F4BE8CC0 /* CharacterCodeMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCodeMap.swift; sourceTree = "<group>"; };
+		A7494E18BEC06C0519A13BB4 /* FlapSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlapSound.swift; sourceTree = "<group>"; };
+		AB13AE07EA4767F8F3EE7B1E /* Splitflap.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Splitflap.entitlements; sourceTree = "<group>"; };
+		AC8FB1A38F7221D6F7A3A023 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
+		B3CAD43247D09F5EB97BACF6 /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfiguration.swift; sourceTree = "<group>"; };
+		C9BAEB9E8072AC5D88785801 /* BoardImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardImageRenderer.swift; sourceTree = "<group>"; };
+		D08A1BA634181A988F20A95F /* AnimatedBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedBoardView.swift; sourceTree = "<group>"; };
+		D165F0221F7583BBEDD5D4AF /* Poller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Poller.swift; sourceTree = "<group>"; };
+		DABE72323FFBE19B1E1BF6DB /* BoardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardModel.swift; sourceTree = "<group>"; };
+		E29FF3734D3422782F350DF8 /* SoundMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundMode.swift; sourceTree = "<group>"; };
+		EA92FCAD7D0A9228669B38D2 /* SplitflapExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SplitflapExtension.entitlements; sourceTree = "<group>"; };
+		EB7F26C493FDB516FA132F50 /* Branding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Branding.swift; sourceTree = "<group>"; };
+		EF4D8C56CD53C87424136B6E /* FooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterView.swift; sourceTree = "<group>"; };
+		F077D879DC8034C40618F29C /* BoardInteractionOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardInteractionOverlay.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		3181F392479FEC4A1F05E630 /* Splitflap */ = {
+			isa = PBXGroup;
+			children = (
+				F077D879DC8034C40618F29C /* BoardInteractionOverlay.swift */,
+				581812CF196EE0F555191F7B /* ComposePanel.swift */,
+				6325666D9693F64033B54E11 /* ContentView.swift */,
+				11044D27D782433414361CEA /* CursorOverlay.swift */,
+				A7494E18BEC06C0519A13BB4 /* FlapSound.swift */,
+				73FB9F338A71605EF560E70F /* FreeformOverlay.swift */,
+				AC8FB1A38F7221D6F7A3A023 /* HeaderView.swift */,
+				544ADF87187B4147F96B2548 /* ShakeModifier.swift */,
+				AB13AE07EA4767F8F3EE7B1E /* Splitflap.entitlements */,
+				1C99BD03023F54C89F715C26 /* SplitflapApp.swift */,
+			);
+			path = Splitflap;
+			sourceTree = "<group>";
+		};
+		3E1B5B71935C951A8F09262E /* SplitflapExtension */ = {
+			isa = PBXGroup;
+			children = (
+				EA92FCAD7D0A9228669B38D2 /* SplitflapExtension.entitlements */,
+				251BD5771364CF4B2BB3BE37 /* SplitflapWidget.swift */,
+			);
+			path = SplitflapExtension;
+			sourceTree = "<group>";
+		};
+		7A67071D1D153F15667C875D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1915D5AC3D24FBC17AD60C39 /* Splitflap.app */,
+				8E1C5EEA7EFF2702D73CDCD6 /* SplitflapExtension.appex */,
+				0F87FE6CDC56D307143BA399 /* VestaboardPoller */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E80CFD1FFA755A531869FDDF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D08A1BA634181A988F20A95F /* AnimatedBoardView.swift */,
+				B3CAD43247D09F5EB97BACF6 /* AppConfiguration.swift */,
+				69504CCAC8F54411B7299397 /* Assets.xcassets */,
+				42652122FD834D1E6E112AD7 /* BoardAnimator.swift */,
+				C9BAEB9E8072AC5D88785801 /* BoardImageRenderer.swift */,
+				DABE72323FFBE19B1E1BF6DB /* BoardModel.swift */,
+				0E602C4CA82116A09E4AD9DD /* BoardView.swift */,
+				EB7F26C493FDB516FA132F50 /* Branding.swift */,
+				A3CE03E6E34322D0F4BE8CC0 /* CharacterCodeMap.swift */,
+				65A321196EBE1D6254BA7CB6 /* FlapSequence.swift */,
+				EF4D8C56CD53C87424136B6E /* FooterView.swift */,
+				63873C78B2F76D5FB362F0CC /* MessageHistory.swift */,
+				E29FF3734D3422782F350DF8 /* SoundMode.swift */,
+				640EF62077C73DF27D9270BA /* VestaboardClient.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		EE85A0A3DAE3991E238C2053 /* VestaboardPoller */ = {
+			isa = PBXGroup;
+			children = (
+				D165F0221F7583BBEDD5D4AF /* Poller.swift */,
+				06AB7D76859F34D3BE33882E /* VestaboardPoller.entitlements */,
+			);
+			path = VestaboardPoller;
+			sourceTree = "<group>";
+		};
+		EFCEBA50143CC00974D94390 = {
+			isa = PBXGroup;
+			children = (
+				E80CFD1FFA755A531869FDDF /* Shared */,
+				3181F392479FEC4A1F05E630 /* Splitflap */,
+				3E1B5B71935C951A8F09262E /* SplitflapExtension */,
+				EE85A0A3DAE3991E238C2053 /* VestaboardPoller */,
+				7A67071D1D153F15667C875D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0EEE9B56B45D7C4DB17119B6 /* SplitflapExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9649DEE294B9F6FB5B738DAA /* Build configuration list for PBXNativeTarget "SplitflapExtension" */;
+			buildPhases = (
+				7F84279BF8F116D396D164E8 /* Sources */,
+				39328B566B66AC90A94E5AF9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SplitflapExtension;
+			packageProductDependencies = (
+			);
+			productName = SplitflapExtension;
+			productReference = 8E1C5EEA7EFF2702D73CDCD6 /* SplitflapExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8EFB85DE0D64134DB05B370F /* Splitflap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0733C6B496D1035168E3CC84 /* Build configuration list for PBXNativeTarget "Splitflap" */;
+			buildPhases = (
+				E4009A4DDA21B5545C6F1D9A /* Sources */,
+				419076A1C505D84BDE9F6822 /* Resources */,
+				AA71D78CC943E5D0A11FC324 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F890A30F4AB4F9E606C79AFA /* PBXTargetDependency */,
+			);
+			name = Splitflap;
+			packageProductDependencies = (
+			);
+			productName = Splitflap;
+			productReference = 1915D5AC3D24FBC17AD60C39 /* Splitflap.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FF5982DED47F291D7064DF72 /* VestaboardPoller */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9B0114121815CE95E74234E /* Build configuration list for PBXNativeTarget "VestaboardPoller" */;
+			buildPhases = (
+				7F634DF1FCE800195EFB3B61 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VestaboardPoller;
+			packageProductDependencies = (
+			);
+			productName = VestaboardPoller;
+			productReference = 0F87FE6CDC56D307143BA399 /* VestaboardPoller */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AB2AF180B42665A291CD29F4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0EEE9B56B45D7C4DB17119B6 = {
+						ProvisioningStyle = Automatic;
+					};
+					8EFB85DE0D64134DB05B370F = {
+						ProvisioningStyle = Automatic;
+					};
+					FF5982DED47F291D7064DF72 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 14BD1F0F77CFE6866E4AF2D6 /* Build configuration list for PBXProject "Splitflap" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EFCEBA50143CC00974D94390;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7A67071D1D153F15667C875D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8EFB85DE0D64134DB05B370F /* Splitflap */,
+				0EEE9B56B45D7C4DB17119B6 /* SplitflapExtension */,
+				FF5982DED47F291D7064DF72 /* VestaboardPoller */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		39328B566B66AC90A94E5AF9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				08C869C580E9EBD735D7ED1D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		419076A1C505D84BDE9F6822 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E54D218DCA1AC607184C5498 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7F634DF1FCE800195EFB3B61 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57AB9192AF93214057BA905A /* BoardModel.swift in Sources */,
+				3FDA89F99DFF7392E0C565AA /* Branding.swift in Sources */,
+				6B448AEFF70B30E00EC7318E /* FlapSequence.swift in Sources */,
+				0569EC283D029B31095DB1B7 /* MessageHistory.swift in Sources */,
+				F4D63FDD28B33FED407DE57F /* Poller.swift in Sources */,
+				523B75EDA740DCBDC48B583F /* VestaboardClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7F84279BF8F116D396D164E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				258BE7710462191E1CDEE2E9 /* AnimatedBoardView.swift in Sources */,
+				1487B9B2F65F20DA4BCCD3C8 /* AppConfiguration.swift in Sources */,
+				8960537B743C492A3CB2A6CD /* BoardAnimator.swift in Sources */,
+				DDEA586333BEEE00E725F59B /* BoardImageRenderer.swift in Sources */,
+				C7AFA472C99DECB9E1F1EB34 /* BoardModel.swift in Sources */,
+				06478A9E7114A55EAD3CB596 /* BoardView.swift in Sources */,
+				8915472146DDD93BBC2AF132 /* Branding.swift in Sources */,
+				A3519C57B81370EEB382EB33 /* CharacterCodeMap.swift in Sources */,
+				ED77DE492443EE834783D17E /* FlapSequence.swift in Sources */,
+				6782659CB390D0CA2B21A387 /* FooterView.swift in Sources */,
+				27F1D5F9CE9965A97F9DC596 /* MessageHistory.swift in Sources */,
+				72D00733C3A72B39483CB6B5 /* SoundMode.swift in Sources */,
+				6D80F888BF386973156F24D1 /* SplitflapWidget.swift in Sources */,
+				83064B4580C12C80CE8641CA /* VestaboardClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4009A4DDA21B5545C6F1D9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36351B4B4F5351E1756F11EE /* AnimatedBoardView.swift in Sources */,
+				962B8BAC5A3FC3BD5ACF9F7A /* AppConfiguration.swift in Sources */,
+				427E45E587AE6326E1B089C0 /* BoardAnimator.swift in Sources */,
+				34EA5BF0BF5DD054CD973D83 /* BoardImageRenderer.swift in Sources */,
+				BBD57E29AE0BD0A65636DDDF /* BoardInteractionOverlay.swift in Sources */,
+				706EBD1E84C59698A410B0A2 /* BoardModel.swift in Sources */,
+				77D9C214545503FBC1A9729D /* BoardView.swift in Sources */,
+				C4E9C0FE0697DFF58AF9E15E /* Branding.swift in Sources */,
+				27D4A85B31C5C7E5513290C4 /* CharacterCodeMap.swift in Sources */,
+				6E82E9658C6FB56E79F2079F /* ComposePanel.swift in Sources */,
+				ACFB02FD6E6140A296431727 /* ContentView.swift in Sources */,
+				D1F75B7817560A70279B5282 /* CursorOverlay.swift in Sources */,
+				0D098057BE037C3CE002C048 /* FlapSequence.swift in Sources */,
+				39BDA91B9A71298B50A3F099 /* FlapSound.swift in Sources */,
+				53140C3485C14F1C7AA4EB32 /* FooterView.swift in Sources */,
+				F9704D1361DAD7E9D77DAC28 /* FreeformOverlay.swift in Sources */,
+				D308297A4188427C375D98BE /* HeaderView.swift in Sources */,
+				EB46A1E404B9505D57D5315E /* MessageHistory.swift in Sources */,
+				688679A451FF2E62A6034E75 /* ShakeModifier.swift in Sources */,
+				F22C27C833C9A9BACCBCD722 /* SoundMode.swift in Sources */,
+				4E8FD7F016825C73419C0417 /* SplitflapApp.swift in Sources */,
+				27CBF2F7B1E0D31D34AC22A1 /* VestaboardClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F890A30F4AB4F9E606C79AFA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0EEE9B56B45D7C4DB17119B6 /* SplitflapExtension */;
+			targetProxy = F80803C55347184D60F152D5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		34C24AB6B15663C6E9D8FA05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Splitflap/Splitflap.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Splitflap/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap;
+				PRODUCT_NAME = Splitflap;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		60DBCC0377A60C2A6E860786 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SplitflapExtension/SplitflapExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = SplitflapExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap.widget;
+				PRODUCT_NAME = SplitflapExtension;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		70624D8C376976FBFEC87E83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VestaboardPoller/VestaboardPoller.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap.poller;
+				PRODUCT_NAME = VestaboardPoller;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		74D091D61741439EEADD6008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.2;
+			};
+			name = Debug;
+		};
+		A1860213E901D7E07E5A0BB4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SplitflapExtension/SplitflapExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = SplitflapExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap.widget;
+				PRODUCT_NAME = SplitflapExtension;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		BBC57A3D74B57D734A514520 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.2;
+			};
+			name = Release;
+		};
+		C46419436887C2943AD6F894 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VestaboardPoller/VestaboardPoller.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap.poller;
+				PRODUCT_NAME = VestaboardPoller;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C48063FA13EF25BF1ABD291F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Splitflap/Splitflap.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Splitflap/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunderhaus.splitflap;
+				PRODUCT_NAME = Splitflap;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0733C6B496D1035168E3CC84 /* Build configuration list for PBXNativeTarget "Splitflap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C48063FA13EF25BF1ABD291F /* Debug */,
+				34C24AB6B15663C6E9D8FA05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		14BD1F0F77CFE6866E4AF2D6 /* Build configuration list for PBXProject "Splitflap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74D091D61741439EEADD6008 /* Debug */,
+				BBC57A3D74B57D734A514520 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9649DEE294B9F6FB5B738DAA /* Build configuration list for PBXNativeTarget "SplitflapExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60DBCC0377A60C2A6E860786 /* Debug */,
+				A1860213E901D7E07E5A0BB4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9B0114121815CE95E74234E /* Build configuration list for PBXNativeTarget "VestaboardPoller" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70624D8C376976FBFEC87E83 /* Debug */,
+				C46419436887C2943AD6F894 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AB2AF180B42665A291CD29F4 /* Project object */;
+}

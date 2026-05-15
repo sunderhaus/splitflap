@@ -1,0 +1,127 @@
+name: Splitflap
+options:
+  bundleIdPrefix: com.sunderhaus.splitflap
+  deploymentTarget:
+    macOS: "26.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.2"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+
+schemes:
+  Splitflap:
+    build:
+      targets:
+        Splitflap: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  VestaboardPoller:
+    build:
+      targets:
+        VestaboardPoller: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  Splitflap:
+    type: application
+    platform: macOS
+    sources:
+      - path: Splitflap
+        excludes:
+          - Info.plist
+      - path: Shared
+    info:
+      path: Splitflap/Info.plist
+    dependencies:
+      - target: SplitflapExtension
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sunderhaus.splitflap
+        PRODUCT_NAME: Splitflap
+        CODE_SIGN_ENTITLEMENTS: Splitflap/Splitflap.entitlements
+        CODE_SIGN_IDENTITY: Apple Development
+        CODE_SIGN_STYLE: Automatic
+        REGISTER_APP_GROUPS: YES
+    entitlements:
+      path: Splitflap/Splitflap.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - group.com.sunderhaus.splitflap
+
+  VestaboardPoller:
+    type: tool
+    platform: macOS
+    sources:
+      - path: VestaboardPoller
+      - path: Shared/BoardModel.swift
+      - path: Shared/Branding.swift
+      - path: Shared/FlapSequence.swift
+      - path: Shared/VestaboardClient.swift
+      - path: Shared/MessageHistory.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sunderhaus.splitflap.poller
+        PRODUCT_NAME: VestaboardPoller
+        CODE_SIGN_ENTITLEMENTS: VestaboardPoller/VestaboardPoller.entitlements
+        CODE_SIGN_IDENTITY: Apple Development
+        CODE_SIGN_STYLE: Automatic
+        REGISTER_APP_GROUPS: YES
+    entitlements:
+      path: VestaboardPoller/VestaboardPoller.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - group.com.sunderhaus.splitflap
+
+  SplitflapExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: SplitflapExtension
+        excludes:
+          - Info.plist
+      - path: Shared
+    info:
+      path: SplitflapExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Splitflap
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sunderhaus.splitflap.widget
+        PRODUCT_NAME: SplitflapExtension
+        CODE_SIGN_ENTITLEMENTS: SplitflapExtension/SplitflapExtension.entitlements
+        CODE_SIGN_IDENTITY: Apple Development
+        CODE_SIGN_STYLE: Automatic
+        REGISTER_APP_GROUPS: YES
+        SKIP_INSTALL: YES
+    entitlements:
+      path: SplitflapExtension/SplitflapExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - group.com.sunderhaus.splitflap
